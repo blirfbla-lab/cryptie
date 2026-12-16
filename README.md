@@ -1,10 +1,12 @@
 fud-crypter
+
 ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white)
 ![arch](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey?style=flat-square)
 ![stub](https://img.shields.io/badge/stub-polymorphic%20%2B%20metamorphic-8A2BE2?style=flat-square)
 ![crypto](https://img.shields.io/badge/crypto-ChaCha20%20%2B%20SSE%20KDF-6f42c1?style=flat-square)
 ![toolchain](https://img.shields.io/badge/toolchain-MSVC%20%7C%20mingw--w64-informational?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
 A polymorphic exe → exe and proxy-DLL crypter for Windows. It wraps any
 x86/x64 PE in a freshly generated native loader stub: no two wraps share bytes,
 the payload never touches disk in plaintext (unless `-NetExec temp`), and the
@@ -12,10 +14,12 @@ stub reaches the payload through unhooked syscalls, a synthetic stack frame, and
 a per-build randomized loader.
 Built as the in-house loader for a private Windows stealer/dropper chain and
 released as a standalone tool.
+
 ```text
 app.exe      ──▶  fud-crypter              ──▶  app-crypted.exe   (runs like app.exe)
 version.dll  ──▶  fud-crypter -StubKind dll ──▶  version.dll       (proxy sideload, payload inside)
 ```
+
 Contents — What it works on · How it works · Quick start · Options · Execution modes · Hardening · Limitations · License
 ---
 What it works on
@@ -28,6 +32,7 @@ Toolchain	MSVC (Desktop C++ workload); `ml64` for proxy DLLs; optional mingw-w64
 Signing	`signtool` — PFX file, or cert store by thumbprint
 Not supported	ARM64, kernel drivers, ordinal-only proxy exports, non-hollow modes on WOW64
 How it works
+
 ```mermaid
 flowchart TD
     A["input PE"] --> B["pack info<br/>arch · manifest · version · CRC"]
@@ -43,6 +48,7 @@ flowchart TD
     J --> K["sign · pack audit · Defender pre-flight"]
     K --> L["output stub"]
 ```
+
 `src\pack.cs` is compiled on demand with the .NET Framework `csc` — no build
 system needed. PE inspection, ChaCha20, the VM generator, the metamorphic engine,
 the proxy exporter and the audit all live there. `src\stub-template.c` is the
@@ -299,6 +305,7 @@ Never multi-scanner-upload a build you intend to use — shared samples get
 signatures.
 The `build\` directory and `out\` are gitignored; `pack.exe` is rebuilt
 when `src\pack.cs` changes.
+
 License
 MIT License
 Copyright (c) 2026 r--y labs
